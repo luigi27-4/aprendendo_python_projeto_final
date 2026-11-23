@@ -1,0 +1,12 @@
+.venv*/
+.flet/
+build/
+__pycache__/
+*.pyc
+*.gguf
+*.sqlite3
+*.jks
+
+.toolchain/
+.local-data/
+ollama-server-*.log

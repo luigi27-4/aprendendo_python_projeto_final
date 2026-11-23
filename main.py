@@ -1,18 +1,8 @@
-import flet as ft
+"""Entrada de conveniência para python main.py; o APK usa src/main.py."""
+import runpy
+import sys
+from pathlib import Path
 
-
-def main(page: ft.Page):
-    page.theme_mode = ft.ThemeMode.DARK
-    page.bgcolor = "#101010"
-
-    page.dark_theme = ft.Theme(
-        color_scheme=ft.ColorScheme(on_surface="#68AB6F")
-    )
-
-    page.add(
-        ft.Text("Hello, Flet!", weight=ft.FontWeight.BOLD, size=30),
-        ft.Text("Este texto também fica verde."),
-    )
-
-
-ft.run(main)
+source = Path(__file__).resolve().parent / 'src'
+sys.path.insert(0, str(source))
+runpy.run_path(str(source / 'main.py'), run_name='__main__')
