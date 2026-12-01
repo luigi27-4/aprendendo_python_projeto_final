@@ -9,4 +9,5 @@ __pycache__/
 
 .toolchain/
 .local-data/
+.ruff_cache/
 ollama-server-*.log
