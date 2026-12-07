@@ -1,37 +1,76 @@
 # MyOllama Mobile
 
-Chat em português para Android, com modelos GGUF executados no dispositivo. O aplicativo guarda o histórico local e vem com o tema Matrix.
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84)
+![Language](https://img.shields.io/badge/Language-Python-3776AB)
+![Framework](https://img.shields.io/badge/Framework-Flet-555555)
+![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 
-## Usar no Android
+## Overview
 
-1. Instale `build/apk-simple/myollama-mobile.apk` como atualização do MyOllama Mobile.
-2. Abra o app e toque em **Baixar modelo rápido**. A primeira preparação baixa cerca de 491 MB. Reserve pelo menos 700 MB livres para a instalação e o modelo.
-3. Quando aparecer **Modelo pronto**, escreva uma mensagem e toque em **Enviar**. Depois do download, o modo local pode ser usado offline.
+MyOllama Mobile is an artificial intelligence project focused on bringing local language models and AI agents to Android devices. Built around Python, Flet, and the MyOllama ecosystem, the project aims to provide an accessible, privacy-oriented alternative to cloud-based AI services.
 
-O APK inclui o motor llama.cpp ARM64 e inicia a inferência na primeira mensagem. O modelo inicial é o [Qwen2.5 0.5B Instruct Q4_K_M](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF). O aplicativo verifica o tamanho e o SHA-256 antes de disponibilizar o modelo. A primeira resposta pode demorar mais porque o modelo está carregando. Conversas longas e tarefas complexas podem exigir um modelo maior.
+The primary objective is to enable on-device AI inference, intelligent assistance, and local file interactions without relying on external AI APIs for core functionality.
 
-## Configurações avançadas
+## Planned Features
 
-- **Importar GGUF** abre o seletor do Android. Escolha um arquivo GGUF de chat ou instruct em Downloads. O arquivo é copiado para o armazenamento privado, então é necessário espaço para a importação. Modelos guardados na pasta privada de outro app precisam estar disponíveis no seletor de arquivos para serem importados.
-- **Modelo local** permite escolher um modelo importado ou voltar para **Automático**, que usa o modelo rápido.
-- **Conexão de IA** oferece MyOllama local, Ollama no dispositivo e APIs externas. Para API externa, escolha o provedor, o nome do modelo e a chave. **Outro** aceita endpoints HTTPS compatíveis com OpenAI Chat Completions.
-- **Tema** oferece Matrix, Meia-noite e Claro. **Work** expõe o editor e as ferramentas de arquivos. As propostas de gravação precisam de aprovação. O chat externo envia mensagens ao provedor, guarda a chave só na sessão e não executa ferramentas de arquivos.
+- On-device language model inference.
+- Conversational AI with persistent chat history.
+- Offline operation after required components and models are installed.
+- AI agents with user-authorized access to local files.
+- Model management and configurable inference parameters.
+- Support for compatible GGUF models.
+- Mobile-optimized user interface.
+- Android APK distribution.
 
-## Rodar no Windows
+## Technology Stack
 
-Abra `INICIAR.bat`. Se o ambiente Python precisar de reparo, rode `INSTALAR_DEPENDENCIAS.bat`. O modo local para Windows usa o Ollama instalado e seleciona um modelo disponível. O motor embutido nesta versão do APK é exclusivo do Android.
+| Technology | Purpose |
+| --- | --- |
+| Python | Application logic and backend |
+| Flet | Cross-platform user interface |
+| MyOllama | Model and inference integration |
+| GGUF | Target language model format |
+| Android | Target operating system |
 
-## Gerar e testar o APK
+## Target System Requirements
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\build-apk.ps1
-```
+| Component | Recommended specification |
+| --- | --- |
+| Operating system | Android |
+| CPU architecture | ARM64 |
+| RAM | 4–6 GB or more |
+| Storage | Depends on the runtime and selected models |
+| Internet connection | Required for initial component and model downloads |
 
-O script baixa o [runtime oficial llama.cpp b12244](https://github.com/ggml-org/llama.cpp/releases/tag/b12244), valida o hash e o incorpora ao APK usando o Flet. Requer Flutter, JDK e SDK Android. O APK fica em `build/apk-simple` e é destinado a Android 9+ ARM64. O APK de teste usa a assinatura de desenvolvimento.
+These are preliminary targets. Actual compatibility, memory usage, and inference performance depend on the device, runtime, and selected model.
 
-```powershell
-.\.venv-build\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv-build\Scripts\ruff.exe check main.py src tests scripts/build-embedded.py
-```
+## Architecture
 
-Para validar em um tablet, instale a atualização, baixe o modelo, envie uma mensagem, ative o modo avião e envie outra. Em seguida, confira a importação de um GGUF pela tela de configurações avançadas. O arquivo `backups/main.original.py` é a cópia do código original anterior ao aplicativo.
+The project is intended to separate the mobile interface, application logic, local inference runtime, model management, and agent tools. This modular approach is intended to simplify maintenance, testing, and future platform-specific optimizations.
+
+## Privacy and Security
+
+MyOllama Mobile is designed around local processing. The goal is to keep conversations, inference, and file operations on the user's device whenever possible. Agent access to files should be limited to user-authorized locations and operations.
+
+## Roadmap
+
+- [ ] Mobile application interface
+- [ ] Android-compatible local inference integration
+- [ ] Model management and GGUF compatibility
+- [ ] Conversation history and settings
+- [ ] AI agent and permission-controlled file tools
+- [ ] Memory and inference performance optimization
+- [ ] Android APK packaging and device testing
+- [ ] First stable release
+
+## Installation
+
+Installation and build instructions will be documented once a reproducible Android build and supported runtime configuration are available.
+
+## Contributing
+
+Contributions are welcome. To contribute, open an issue to report a bug, propose a feature, or discuss an architectural improvement. Pull requests should include a clear description of the changes and relevant testing information.
+
+## Development Status
+
+MyOllama Mobile is under active development. The features and system requirements described above represent project goals and may change as implementation and compatibility testing progress. Production readiness and device compatibility have not yet been established.
